@@ -1,0 +1,38 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Given data
+years = ['2023-24', '2024-25', '2025-26', '2026-27', '2027-28']
+savings_2023_24 = 100  # Assume base savings as 100 units for illustration
+
+# Percentage increases for future years
+percentage_increases = [9.0, 1.83, 2.83, 6.14]
+
+# Compute savings for future years
+savings_values = [savings_2023_24]  # Start with known 2023-24 savings
+for perc in percentage_increases:
+    new_savings = savings_values[-1] * (1 + perc / 100)
+    savings_values.append(new_savings)
+
+# Convert to NumPy array
+savings_values = np.array(savings_values)
+
+# Create the plot
+plt.figure(figsize=(8, 5))
+
+# Bar graph
+plt.bar(years, savings_values, color='skyblue', label='Savings (INR)')
+
+# Line graph
+plt.plot(years, savings_values, marker='o', color='red', linestyle='-', linewidth=2, label='Trend Line')
+
+# Labeling
+plt.xlabel("Financial Year")
+plt.ylabel("Savings (Relative Units)")
+plt.title("Projected Yearly Savings from 2023-24 to 2027-28")
+plt.legend()
+plt.xticks(rotation=45)
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+
+# Show plot
+plt.show()

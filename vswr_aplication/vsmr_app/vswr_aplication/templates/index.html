@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Monitoring Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+      color: #4caf50;
+    }
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      padding: 20px;
+      border-radius: 8px;
+      background-color: #e8f5e9;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+    }
+    .download-btn {
+      background-color: #4caf50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .status-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 10px;
+    }
+    .blinking {
+      animation: blink 1s infinite alternate;
+    }
+    @keyframes blink {
+      0% { opacity: 1; }
+      100% { opacity: 0.3; }
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+    #vswrGraph {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Health Monitoring Dashboard</h1>
+    </header>
+    <div class="grid-container">
+      <div class="card">
+        <h2>Latest Reading</h2>
+        <p><strong>Timestamp:</strong> <span id="timestamp">--</span></p>
+        <p><strong>Temperature:</strong> <span id="temperature">--</span> °C</p>
+        <p><strong>Humidity:</strong> <span id="humidity">--</span> %</p>
+        <p><strong>Soil Moisture:</strong> <span id="soil_moisture">--</span> %</p>
+        <p><strong>Health:</strong> <span id="vswr">--</span></p>
+        <p><strong>Status:</strong> <span id="status">--</span>
+          <span id="statusIndicator" class="status-indicator"></span>
+        </p>
+      </div>
+      <div class="card">
+        <h2>VSWR Trend</h2>
+        <img id="vswrGraph" src="/get-vswr-graph" alt="VSWR Trend Graph">
+      </div>
+    </div>
+    <div class="card">
+      <h2>Last Readings</h2>
+      <button class="download-btn" onclick="window.location.href='/download-csv'">Download CSV</button>
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Temperature</th>
+            <th>Humidity</th>
+            <th>Soil Moisture</th>
+            <th>Health</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="historyTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>
